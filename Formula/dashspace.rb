@@ -6,19 +6,19 @@ class Dashspace < Formula
 
   on_macos do
     if Hardware::CPU.arm?
-      url "https://github.com/devlyspace/devly-cli/releases/download/#{version}/dashspace-darwin-arm64"
+      url "https://github.com/devlyspace/devly-cli/releases/download/#{version}/dashspace-#{version}-darwin-arm64"
       sha256 "PLACEHOLDER_ARM64_SHA"
     else
-      url "https://github.com/devlyspace/devly-cli/releases/download/#{version}/dashspace-darwin-amd64"
+      url "https://github.com/devlyspace/devly-cli/releases/download/#{version}/dashspace-#{version}-darwin-amd64"
       sha256 "PLACEHOLDER_AMD64_SHA"
     end
   end
 
   def install
     if Hardware::CPU.arm?
-      bin.install "dashspace-darwin-arm64" => "dashspace"
+      bin.install "dashspace-#{version}-darwin-arm64" => "dashspace"
     else
-      bin.install "dashspace-darwin-amd64" => "dashspace"
+      bin.install "dashspace-#{version}-darwin-amd64" => "dashspace"
     end
 
     begin
